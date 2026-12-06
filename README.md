@@ -38,7 +38,7 @@ the later sections, so run it before rerunning an individual analysis.
 
 The notebook includes:
 
-- ZCTA-to-tract overlaps within Port St. Lucie city limits.
+- ZCTA-to-tract overlaps within Port St. Lucie city limits, for selected ZCTAs.
 - Average one-way commute time and population density maps.
 - A density-versus-commute comparison with maps and scatterplots.
 - Long-commute maps: 45 minutes or more by tract and 30 minutes or more by ZCTA.
@@ -51,36 +51,36 @@ The notebook includes:
 - A tract-level local spatial cluster map of 30+ minute commutes.
 - Primary-job workplace destinations by county for selected city blocks.
 
-Maps label ZCTAs with five-digit codes and tracts with abbreviated tract
-numbers (for example, `3821.18`); tables contain full tract IDs.
+ZCTAs are included only when at least 50% of their 2024 mapped area falls
+inside city limits; tracts are included if they overlap the city at all. The
+geography section displays each overlapping ZCTA's area share and inclusion
+decision. Maps label ZCTAs with five-digit codes and tracts with abbreviated
+tract numbers (for example, `3821.18`); tables contain full tract IDs.
 The destination analysis downloads approximately 100 MB of compressed LODES
 data from 49 files and can take several minutes.
 
 ## Findings to explore
 
-The following Pearson correlations use the 2020–2024 ACS estimates for
-whole areas that overlap Port St. Lucie:
+The following Pearson correlations use 2020–2024 ACS estimates for the selected
+whole ZCTAs and for whole tracts that overlap Port St. Lucie:
 
-| Area-level comparison | ZCTAs (11 areas) | Tracts (40 areas) |
+| Area-level comparison | ZCTAs (5 areas) | Tracts (40 areas) |
 | --- | ---: | ---: |
-| Median income vs. housing-burden share | -0.728 | -0.443 |
-| Median income vs. average commute time | 0.467 | 0.384 |
-| Housing-burden share vs. average commute time | 0.07 | -0.19 |
+| Median income vs. housing-burden share | -0.848 | -0.443 |
+| Median income vs. average commute time | 0.934 | 0.384 |
+| Housing-burden share vs. average commute time | -0.63 | -0.19 |
 
 - Higher-income areas tend to have a lower share of cost-burdened households.
   Housing burden is a **share of households**, not the dollar cost of housing.
-- Higher-income areas also tend to have longer average commutes, although
-  the association is weaker and individual areas differ.
-- Housing burden and average commute show little linear relationship in
-  either geography.
-- For example, ZCTA 34990 has a median income of $129,560, a housing-burden
-  share of 27.1%, and a 31.3-minute average commute. ZCTA 34952 has $61,628,
-  41.5%, and 26.0 minutes, respectively. These describe the entire ZCTAs, not
-  only their city portions.
+- Higher-income areas tend to have longer average commutes in this sample,
+  though individual areas differ.
+- Housing burden and average commute are negatively correlated among the
+  selected ZCTAs, while the tract-level relationship is weak.
 
 These are exploratory area-level associations, not causal or individual-level
-findings. In particular, the ZCTA comparison includes only 11 areas, and the
-analysis does not incorporate ACS margins of error or test significance.
+findings. The ZCTA comparison includes only five areas and is highly sensitive
+to the selection rule; the analysis does not incorporate ACS margins of error
+or test significance.
 
 ## Data and interpretation
 
@@ -90,7 +90,11 @@ analysis does not incorporate ACS margins of error or test significance.
   use the travel-time categories in table `B08303`, with the same denominator.
 - **Boundaries:** [2024 TIGER/Line files](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html)
   provide the city, tract, and ZCTA geometries. ZCTAs approximate USPS ZIP
-  codes; they are not exact postal delivery boundaries.
+  codes; they are not exact postal delivery boundaries. The 50% ZCTA rule uses
+  total mapped area, including water, not the share of residents in the city.
+  It can exclude areas serving city residents: for example, 34987 is excluded
+  because about 32% of its mapped area is within city limits. The five selected
+  ZCTAs therefore do not cover the entire city.
 - **Land area:** [2024 Census Gazetteer files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html)
   provide land area for population density, expressed as people per square
   mile of land.
