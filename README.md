@@ -46,6 +46,8 @@ The notebook includes:
   for ZCTAs and tracts.
 - Median income compared with housing-cost burden and average commute time,
   with labeled scatterplots and Pearson correlations for each geography.
+- Exploratory scatterplot groups and the most distant points for those
+  commute and affordability comparisons.
 - A tract-level local spatial cluster map of 30+ minute commutes.
 - Primary-job workplace destinations by county for selected city blocks.
 
@@ -53,6 +55,32 @@ Maps label ZCTAs with five-digit codes and tracts with abbreviated tract
 numbers (for example, `3821.18`); tables contain full tract IDs.
 The destination analysis downloads approximately 100 MB of compressed LODES
 data from 49 files and can take several minutes.
+
+## Findings to explore
+
+The following Pearson correlations use the 2020–2024 ACS estimates for
+whole areas that overlap Port St. Lucie:
+
+| Area-level comparison | ZCTAs (11 areas) | Tracts (40 areas) |
+| --- | ---: | ---: |
+| Median income vs. housing-burden share | -0.728 | -0.443 |
+| Median income vs. average commute time | 0.467 | 0.384 |
+| Housing-burden share vs. average commute time | 0.07 | -0.19 |
+
+- Higher-income areas tend to have a lower share of cost-burdened households.
+  Housing burden is a **share of households**, not the dollar cost of housing.
+- Higher-income areas also tend to have longer average commutes, although
+  the association is weaker and individual areas differ.
+- Housing burden and average commute show little linear relationship in
+  either geography.
+- For example, ZCTA 34990 has a median income of $129,560, a housing-burden
+  share of 27.1%, and a 31.3-minute average commute. ZCTA 34952 has $61,628,
+  41.5%, and 26.0 minutes, respectively. These describe the entire ZCTAs, not
+  only their city portions.
+
+These are exploratory area-level associations, not causal or individual-level
+findings. In particular, the ZCTA comparison includes only 11 areas, and the
+analysis does not incorporate ACS margins of error or test significance.
 
 ## Data and interpretation
 
@@ -76,6 +104,13 @@ data from 49 files and can take several minutes.
   a tendency to increase together, negative values indicate an inverse
   tendency, and values near zero indicate little linear association. A small
   sample or ACS uncertainty can make the results less reliable.
+- **Scatterplot groups:** For each comparison and geography, k-means assigns
+  areas with complete values to three groups after standardizing both axes.
+  The three points farthest from their assigned centroids are flagged for
+  inspection, and singleton groups are also marked (their centroid distance is
+  zero). Neither is necessarily a statistically significant outlier. Group
+  numbers are specific to each chart, and forcing three groups does not prove
+  distinct groups exist. ACS uncertainty is not incorporated.
 - **Workplace destinations:** [2024 LODES](https://lehd.ces.census.gov/data/)
   primary jobs are grouped by 2020 workplace county. A 2020 block is assigned
   to the city when its interior point falls inside the 2024 city boundary,
