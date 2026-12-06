@@ -80,8 +80,23 @@ origin-destination file again.
 
 ## Findings to explore
 
-The following Pearson correlations use 2020–2024 ACS estimates for the selected
-whole ZCTAs and for whole tracts that overlap Port St. Lucie:
+### County comparison
+
+| County | Resident jobs outside county | Average monthly earnings |
+| --- | ---: | ---: |
+| St. Lucie | 65.0% (90,462) | `$4,784` |
+| Martin | 62.1% (39,721) | `$5,506` |
+| Palm Beach | 33.9% (203,017) | `$6,929` |
+| Broward | 40.3% (339,356) | `$6,629` |
+
+Outside-county shares are of 2024 LODES covered primary jobs held by residents.
+Earnings are 2024 Q4 QWI averages for stable jobs located in each county;
+they include full- and part-time jobs and are not cost-of-living adjusted.
+
+### Area-level correlations
+
+Pearson correlations use 2020–2024 ACS estimates for selected whole ZCTAs and
+whole tracts that overlap Port St. Lucie:
 
 | Area-level comparison | ZCTAs (5 areas) | Tracts (40 areas) |
 | --- | ---: | ---: |
@@ -89,53 +104,20 @@ whole ZCTAs and for whole tracts that overlap Port St. Lucie:
 | Median income vs. average commute time | 0.934 | 0.384 |
 | Housing-burden share vs. average commute time | -0.63 | -0.19 |
 
-- Higher-income areas tend to have a lower share of cost-burdened households.
-  Housing burden is a **share of households**, not the dollar cost of housing.
-- Higher-income areas tend to have longer average commutes in this sample,
-  though individual areas differ.
-- Housing burden and average commute are negatively correlated among the
-  selected ZCTAs, while the tract-level relationship is weak.
-- In the 2024 LODES jobs assigned to city blocks in the five selected ZCTAs,
-  67.4% of the 12,314 Palm Beach County jobs and 58.9% of the 4,735 Broward
-  County jobs earned more than $3,333 per month, compared with 51.3% of the
-  27,451 St. Lucie County jobs. These are shares above a threshold, not average
-  earnings or a comparison of all jobs in those counties.
-- In 2024 Q4, QWI counted 90,593 covered workplace jobs in St. Lucie County,
-  or 52.1 per 100 employed county residents estimated by the 2024 ACS,
-  compared with 112.6 in Martin, 88.6 in Palm Beach and 86.5 in Broward. These
-  are jobs-to-people ratios, **not vacancies or a measure of job shortages**.
-- Average monthly earnings for stable jobs in 2024 Q4 were $4,784 in St. Lucie,
-  $5,506 in Martin, $6,929 in Palm Beach, and $6,629 in Broward. These
-  averages include full- and part-time jobs and are not adjusted for cost of
-  living.
-- The 2024 LODES industry comparison counts 139,253 primary jobs held by
-  St. Lucie County residents and 85,671 primary jobs located in the county.
-  For health care and social assistance, the counts were 23,395 resident jobs
-  and 13,696 local jobs (58.5 local jobs per 100 resident jobs). The two
-  counts describe different groups of jobs; their difference does not count
-  vacancies or people commuting out.
-- In 2024, the share of resident-held covered primary jobs located outside
-  the home county was substantially higher in St. Lucie (65.0%; 90,462 jobs)
-  and Martin (62.1%; 39,721) than in Palm Beach (33.9%; 203,017) or Broward
-  (40.3%; 339,356). These shares are not percentages of all residents, and
-  reported workplace locations can include remote work.
-- In St. Lucie, 36,880 local jobs were held by people living elsewhere in
-  2024, giving a net outward flow of 53,582 covered primary jobs.
-- Using the same LODES job definition, the 2024 local-to-resident job ratios
-  were 61.5% for St. Lucie, 114.6% for Martin, 106.5% for Palm Beach and
-  100.6% for Broward. From 2020 to 2024, St. Lucie resident-held jobs grew
-  19.0%, local jobs grew 14.2%, and outward jobs grew 24.4%. The outward share
-  increased from 62.1% to 65.0%; the pandemic and changing coverage complicate
-  interpretation.
-- In 2024, St. Lucie had an estimated population of 390,670 and 219.3 local
-  primary jobs per 1,000 residents. Martin had 165,666 residents and 442.2
-  local primary jobs per 1,000 residents. The ratio includes children and other
-  nonworkers and is not a measure of job vacancies.
-- Between July 2020 and July 2024, St. Lucie's estimated population increased
-  17.9%, compared with 4.4% in Martin, 5.9% in Palm Beach and 4.8% in Broward.
-  Over the same years, covered primary jobs held by residents increased 19.0%,
-  13.5%, 11.0% and 9.0%, respectively. Population and jobs have different
-  coverage and reference dates.
+### Key takeaways
+
+- **Outside-county jobs and pay:** St. Lucie and Martin have much higher
+  outside-county job shares than Palm Beach and Broward. St. Lucie also has
+  the lowest average workplace earnings in the comparison.
+- **Local jobs:** In 2024, St. Lucie had 61.5 local primary jobs per 100
+  resident-held primary jobs, compared with 114.6 in Martin, 106.5 in Palm
+  Beach and 100.6 in Broward. These ratios are not vacancy rates.
+- **Growth:** From 2020 to 2024, St. Lucie's resident-held jobs grew 19.0%,
+  local jobs 14.2% and outward jobs 24.4%; its population grew 17.9%, versus
+  4.4%–5.9% in the other three counties. Coverage and reference dates differ.
+- **Local patterns:** Higher-income areas tended to have lower housing-burden
+  shares and longer average commutes. These are area-level associations, not
+  evidence of individual behavior or causation.
 
 ## Data and interpretation
 
@@ -194,7 +176,7 @@ whole ZCTAs and for whole tracts that overlap Port St. Lucie:
   from home and are not necessarily physical commutes.
 - **ZCTA destinations and earnings:** City block interior points are also
   matched to the selected ZCTAs. The notebook compares workplace counties and
-  the share of primary jobs earning more than $3,333 per month (`SE03`) across
+  the share of primary jobs earning more than `$3,333` per month (`SE03`) across
   those blocks. County earnings shares describe jobs held by these residents,
   not all jobs in each county. Smaller stacked-bar segments are reported in
   the table even when there is no label on the chart. The LODES figures cover
