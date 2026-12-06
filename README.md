@@ -33,6 +33,8 @@ Open [fetch_and_calculate_data.ipynb](notebooks/fetch_and_calculate_data.ipynb)
 and run the cells in order. An internet connection is required to retrieve the
 Census API data, boundaries, and land-area files. The notebook displays tables
 and charts inline; it does not automatically export them.
+The city geography section defines shared Census and labeling helpers used by
+the later sections, so run it before rerunning an individual analysis.
 
 The notebook includes:
 
@@ -40,6 +42,17 @@ The notebook includes:
 - Average one-way commute time and population density maps.
 - A density-versus-commute comparison with maps and scatterplots.
 - Long-commute maps: 45 minutes or more by tract and 30 minutes or more by ZCTA.
+- Commute shares compared with median household income and housing-cost burden
+  for ZCTAs and tracts.
+- Median income compared with housing-cost burden and average commute time,
+  with labeled scatterplots and Pearson correlations for each geography.
+- A tract-level local spatial cluster map of 30+ minute commutes.
+- Primary-job workplace destinations by county for selected city blocks.
+
+Maps label ZCTAs with five-digit codes and tracts with abbreviated tract
+numbers (for example, `3821.18`); tables contain full tract IDs.
+The destination analysis downloads approximately 100 MB of compressed LODES
+data from 49 files and can take several minutes.
 
 ## Data and interpretation
 
@@ -53,9 +66,30 @@ The notebook includes:
 - **Land area:** [2024 Census Gazetteer files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html)
   provide land area for population density, expressed as people per square
   mile of land.
+- **Affordability:** ACS median household income (`B19013`) and the share
+  spending at least 30% of income on housing (`B25106`). The burden denominator
+  excludes zero- or negative-income and no-cash-rent households.
+- **Correlations:** Pearson's r compares area-level median income with housing
+  burden and with average one-way commute time, separately for ZCTAs and
+  tracts. Each area is weighted equally; each comparison uses areas with both
+  estimates available and reports the number included. Positive values indicate
+  a tendency to increase together, negative values indicate an inverse
+  tendency, and values near zero indicate little linear association. A small
+  sample or ACS uncertainty can make the results less reliable.
+- **Workplace destinations:** [2024 LODES](https://lehd.ces.census.gov/data/)
+  primary jobs are grouped by 2020 workplace county. A 2020 block is assigned
+  to the city when its interior point falls inside the 2024 city boundary,
+  so this is an approximation. Alaska, Michigan and Puerto Rico workplace data
+  are unavailable; percentages on the bar chart use all covered jobs, not
+  just the displayed counties, as their denominator. Jobs can include work
+  from home and are not necessarily physical commutes.
+- **Spatial clusters:** Local Moran's I uses whole-tract queen contiguity,
+  9,999 conditional permutations, and a Holm-adjusted significance threshold
+  of 0.05. It does not account for ACS estimate uncertainty.
 
 Maps are clipped to city limits, but values describe the **entire** tract or
 ZCTA, including any portion outside the city. Tracts and ZCTAs can overlap
 multiple areas, so their relationship is not one-to-one. ACS figures are
 survey estimates and have uncertainty; the density–commute comparison does not
-establish causation.
+establish causation. Comparisons of income, housing costs and commuting are
+area-level associations, not evidence about individual households or causation.
