@@ -1,8 +1,16 @@
 # Port St. Lucie Commute Analysis
 
-This project explores commute times and population density in and around Port
-St. Lucie, Florida, using U.S. Census data. The notebook compares Census tracts
-with ZIP Code Tabulation Areas (ZCTAs).
+![Aerial view of a road crossing a waterway near Port St. Lucie](assets/port-st-lucie.webp)
+
+This project examines commuting, job locations and earnings in and around Port
+St. Lucie, Florida, using U.S. Census data. It asks whether local job
+opportunities may help explain why residents work outside their home county.
+The notebook compares city-area tracts and ZIP Code Tabulation Areas (ZCTAs),
+as well as four counties.
+
+**Start here:** [Findings](#findings-to-explore) ·
+[Data and interpretation](#data-and-interpretation) ·
+[Limitations](#limitations) · [Run the analysis](#run-the-analysis)
 
 ## Setup
 
@@ -118,6 +126,15 @@ whole tracts that overlap Port St. Lucie:
 - **Local patterns:** Higher-income areas tended to have lower housing-burden
   shares and longer average commutes. These are area-level associations, not
   evidence of individual behavior or causation.
+
+### What this means
+
+The results are consistent with limited local job opportunities as a possible
+explanation for working elsewhere, but they do not establish a job shortage
+or show why individual residents choose outside-county jobs. In particular,
+county-level workplace earnings are not the earnings of the same workers
+before and after changing jobs. A separate survey or interviews could ask
+residents about job availability, pay, career opportunities and other reasons.
 
 ## Data and interpretation
 
